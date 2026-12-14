@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An exploratory agricultural market intelligence dashboard for historical jasmine prices and possible price-spike signals at Anna Nagar Uzhavar Sandhai, Madurai.">
+  <meta name="theme-color" content="#153d2d">
+  <title>Madurai Jasmine | Market Intelligence & Price Spike Warning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Madurai Jasmine home"><span class="brand-mark">✿</span><span><b>MADURAI JASMINE</b><small>AGRICULTURAL MARKET INTELLIGENCE</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#overview">Overview</a><a class="nav-link" href="#explorer">Price Explorer</a><a class="nav-link" href="#warning">Spike Warning</a><a class="nav-link" href="#analysis">Market Analysis</a><a class="nav-link" href="#performance">Model Performance</a><a class="nav-link" href="#about">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="overview">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> HISTORICAL MARKET RESEARCH · MADURAI, TAMIL NADU</div>
+        <h1>Understanding the<br><em>Jasmine Market.</em></h1>
+        <p class="hero-copy">Exploring historical prices, market arrivals, weather and calendar patterns to understand when jasmine prices may experience a sharp rise.</p>
+        <div class="hero-meta"><span>⌖ Anna Nagar Uzhavar Sandhai</span><span>◷ 16 Jul 2024 — 25 Nov 2026</span></div>
+        <a class="hero-cta" href="#explorer">Explore market data <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="flower flower-a">✿</div><div class="flower flower-b">✿</div><div class="flower flower-c">✿</div><div class="hero-art-caption">FLOWER MARKET<br><b>INTELLIGENCE</b></div></div>
+    </section>
+
+    <section class="section overview-section">
+      <div class="section-heading"><div><span class="section-kicker">MARKET SNAPSHOT</span><h2>At a glance</h2></div><p>Latest available market record<br><b>25 November 2026</b></p></div>
+      <div class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-top"><span>Latest modal price</span><span class="kpi-icon">₹</span></div><div class="kpi-value" id="latestPrice">—</div><div class="kpi-foot">Per kilogram · 25 Nov 2026</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Latest market arrival</span><span class="kpi-icon">⇣</span></div><div class="kpi-value" id="latestArrival">—</div><div class="kpi-foot">Metric tonnes · recorded day</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Observed market days</span><span class="kpi-icon">▦</span></div><div class="kpi-value" id="observedDays">—</div><div class="kpi-foot">Days with a market record</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span>Missing market days</span><span class="kpi-icon">◷</span></div><div class="kpi-value" id="missingDays">—</div><div class="kpi-foot">Blank dates · not zero values</div></article>
+      </div>
+      <div class="content-grid overview-grid">
+        <article class="panel chart-panel wide"><div class="panel-heading"><div><span class="section-kicker">SEASONAL VIEW</span><h3>Monthly median jasmine price</h3><p>All available years combined · ₹ per kg</p></div><span class="chart-tag">2024–2026</span></div><div class="chart-wrap"><canvas id="monthlyPriceChart" aria-label="Monthly median jasmine price chart"></canvas></div><div class="note-line">Monthly medians combine observations across the available years; they are not a single-year seasonal forecast.</div></article>
+        <article class="panel intro-panel"><span class="section-kicker">THE STUDY</span><h3>From market records to useful signals.</h3><p>This project examines whether historical market information can help identify conditions associated with a possible 50% or larger jasmine price rise within the next three calendar days.</p><a href="#about" class="text-link">Understand the research <span>→</span></a><div class="intro-stats"><div><b>679</b><small>Market records</small></div><div><b>3 days</b><small>Warning horizon</small></div></div></article>
+      </div>
+      <div class="disclaimer-strip"><span>ⓘ</span><p><b>Research prototype, not a live price service.</b> The latest available market record is 25 November 2026. No live market feed or guaranteed forecast is provided.</p></div>
+    </section>
+
+    <section class="section" id="explorer">
+      <div class="section-heading"><div><span class="section-kicker">EXPLORE THE RECORDS</span><h2>Price Explorer</h2></div><p>Filter historical market observations<br>and inspect daily price and arrival records.</p></div>
+      <div class="panel filter-panel"><div class="filter-title">Choose a period</div><div class="filter-controls"><div class="preset-group"><button class="preset active" data-days="30">30 days</button><button class="preset" data-days="90">90 days</button><button class="preset" data-days="365">1 year</button><button class="preset" data-days="all">All data</button></div><div class="date-fields"><label>From<input type="date" id="fromDate"></label><label>To<input type="date" id="toDate"></label><button class="button button-dark" id="applyRange">Apply</button></div></div></div>
+      <div class="mini-kpi-grid"><article class="mini-kpi"><small>Average price</small><b id="periodAvg">—</b></article><article class="mini-kpi"><small>Highest price</small><b id="periodHigh">—</b></article><article class="mini-kpi"><small>Lowest price</small><b id="periodLow">—</b></article><article class="mini-kpi"><small>Market records</small><b id="periodCount">—</b></article></div>
+      <div class="content-grid two-charts"><article class="panel chart-panel"><div class="panel-heading"><div><h3>Daily modal price</h3><p>₹ per kg · gaps indicate no market record</p></div></div><div class="chart-wrap"><canvas id="dailyPriceChart"></canvas></div></article><article class="panel chart-panel"><div class="panel-heading"><div><h3>Daily market arrivals</h3><p>Metric tonnes · observed records only</p></div></div><div class="chart-wrap"><canvas id="dailyArrivalChart"></canvas></div></article></div>
+      <article class="panel table-panel"><div class="panel-heading"><div><h3>Market observation table</h3><p id="tableSummary">Daily records for the selected period</p></div><button class="button button-outline" id="downloadCsv">↓ Export CSV</button></div><div class="table-scroll"><table><thead><tr><th>Date</th><th>Modal price (₹/kg)</th><th>Arrival (tonnes)</th><th>Record status</th></tr></thead><tbody id="marketTable"></tbody></table></div><div class="table-foot" id="tableFoot"></div></article>
+    </section>
+
+    <section class="section warning-section" id="warning">
+      <div class="section-heading"><div><span class="section-kicker">EXPERIMENTAL SIGNAL</span><h2>Price Spike Warning</h2></div><p>Reproduce the project's historical price-dip rule<br>for a selected market date.</p></div>
+      <div class="warning-layout"><article class="panel warning-control"><span class="section-kicker">SELECT A HISTORICAL DATE</span><label class="date-large">Market date<input type="date" id="warningDate"></label><p class="small-muted">Choose a date with a market price record. The rule needs at least 3 observed prices in the 7-calendar-day window.</p><div class="rule-box"><b>How the rule works</b><p>Alert when today's price is at or below <b>13/14 (92.9%)</b> of the rolling 7-calendar-day median.</p><p class="small-muted">This is a historical indicator associated with possible 50%+ price rises in the next 3 calendar days. It is not a guaranteed prediction.</p></div></article>
+        <article class="panel warning-result"><div class="result-top"><div><span class="section-kicker">RULE OUTPUT</span><h3 id="warningStatus">Select a date</h3></div><span class="status-pill neutral" id="warningPill">WAITING</span></div><div class="warning-metrics"><div><small>Selected-day price</small><b id="warningPrice">—</b></div><div><small>7-day median</small><b id="warningMedian">—</b></div><div><small>Difference from median</small><b id="warningDiff">—</b></div></div><p id="warningExplanation" class="warning-explanation">Choose a date to calculate the historical indicator.</p><div class="chart-wrap warning-chart"><canvas id="warningHistoryChart"></canvas></div><div class="event-context" id="eventContext"><b>Calendar context</b><p>Events in the following three calendar days will appear here for context only. They do not trigger the warning.</p></div></article></div>
+      <div class="disclaimer-strip warning-disclaimer"><span>!</span><p><b>Important:</b> In the held-out test, only about 1 in 4 price-dip alerts was correct. Do not use this experimental signal alone for selling, buying or trading decisions.</p></div>
+    </section>
+
+    <section class="section" id="analysis">
+      <div class="section-heading"><div><span class="section-kicker">PATTERNS & RELATIONSHIPS</span><h2>Market Analysis</h2></div><p>Explore seasonal price behaviour and relationships<br>between market, calendar and weather records.</p></div>
+      <article class="panel chart-panel"><div class="panel-heading"><div><h3>Monthly price and arrival patterns</h3><p>Median price and median recorded arrivals by calendar month · all available years</p></div></div><div class="chart-wrap chart-tall"><canvas id="seasonChart"></canvas></div><div class="note-line">Arrivals represent records at this market only; they are not a measure of total jasmine production or all farmer supply in Madurai.</div></article>
+      <div class="content-grid two-charts analysis-charts"><article class="panel chart-panel"><div class="panel-heading"><div><h3>Market arrivals vs modal price</h3><p>Each point represents one observed market day</p></div></div><div class="chart-wrap"><canvas id="arrivalScatter"></canvas></div><div class="note-line">A relationship in the records does not establish that arrivals cause price changes.</div></article><article class="panel chart-panel"><div class="panel-heading"><div><h3>Weather and price context</h3><p>Weather features from NASA POWER · four-point grid mean</p></div></div><div class="weather-grid" id="weatherSummary"></div><div class="note-line" id="weatherNote">Weather associations are exploratory and do not establish causation.</div></article></div>
+      <article class="panel calendar-panel"><div class="panel-heading"><div><h3>Festival & Muhurtham calendar</h3><p>Calendar dates are context variables, not automatic warning triggers.</p></div><div class="calendar-counts"><span><b id="eventCount">161</b> events</span><span><b id="muhurthamCount">136</b> Muhurtham dates</span></div></div><div class="calendar-filter"><label>Find a calendar date<input type="date" id="calendarDate"></label><div id="calendarResult" class="calendar-result">Choose a date to inspect listed events.</div></div><div class="note-line">Some festival entries have verification limitations; Muhurtham dates come from a single trusted source as documented in the source files.</div></article>
+    </section>
+
+    <section class="section performance-section" id="performance">
+      <div class="section-heading"><div><span class="section-kicker">OUT-OF-SAMPLE EVALUATION</span><h2>Model Performance</h2></div><p>Three approaches evaluated on the held-out test period.<br>Metrics are calculated from the saved test predictions.</p></div>
+      <div class="model-cards" id="modelCards"></div>
+      <article class="panel chart-panel"><div class="panel-heading"><div><h3>Precision, recall & F1 comparison</h3><p>Higher is better for each metric; scores range from 0 to 1.</p></div></div><div class="chart-wrap chart-tall"><canvas id="modelChart"></canvas></div></article>
+      <article class="panel table-panel"><div class="panel-heading"><div><h3>Warning outcomes by model</h3><p>Held-out test period · 164 evaluated days · 20 spike days</p></div></div><div class="table-scroll"><table><thead><tr><th>Approach</th><th>Correct alerts</th><th>False alerts</th><th>Missed spikes</th><th>Correct quiet days</th></tr></thead><tbody id="confusionTable"></tbody></table></div></article>
+      <div class="interpretation-grid"><div class="interpretation-card"><span class="interpret-icon">◎</span><b>Precision</b><p>Of all warnings raised, how many were followed by a qualifying spike?</p></div><div class="interpretation-card"><span class="interpret-icon">↗</span><b>Recall</b><p>Of all qualifying spike events, how many did the approach identify?</p></div><div class="interpretation-card"><span class="interpret-icon">⇌</span><b>F1 score</b><p>A combined measure balancing precision and recall.</p></div></div>
+      <div class="disclaimer-strip"><span>ⓘ</span><p><b>Interpretation:</b> The price-dip rule achieved the highest F1 score (about 0.35), but generated many false alerts. XGBoost achieved high recall (0.95) but low precision (about 0.15). These results are weak and unstable because the test contains only 20 spike days and excludes December and January.</p></div>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div class="section-heading"><div><span class="section-kicker">RESEARCH NOTES</span><h2>About the Project</h2></div><p>Study purpose, data, methodology<br>and limitations in one place.</p></div>
+      <div class="about-hero"><div><span class="section-kicker">THE CORE QUESTION</span><h3>Can we identify a possible 50% or larger rise in jasmine price up to three days ahead?</h3><p>The answer from this dataset is: only weakly. The project compares a simple price-dip indicator with machine-learning approaches and presents the evidence transparently.</p></div><div class="about-flower">✿</div></div>
+      <div class="content-grid about-grid"><article class="panel about-panel"><span class="section-kicker">STUDY LOCATION</span><h3>Anna Nagar Uzhavar Sandhai</h3><p>Madurai, Tamil Nadu, India</p><div class="about-fact"><small>Market observation period</small><b>16 July 2024 – 25 November 2026</b></div><div class="about-fact"><small>Observed market records</small><b>679 days · 184 blank calendar dates</b></div></article><article class="panel about-panel"><span class="section-kicker">DATA USED</span><h3>Multiple context layers</h3><ul class="clean-list"><li><b>Market:</b> Agmarknet daily arrivals and modal prices</li><li><b>Weather:</b> NASA POWER daily data, mean of four grid points</li><li><b>Calendar:</b> 161 festival / holiday records</li><li><b>Muhurtham:</b> 136 calendar dates</li><li><b>Crop area:</b> 2024–25 background only; not modelled</li></ul></article></div>
+      <article class="panel methodology-panel"><span class="section-kicker">PROJECT WORKFLOW</span><div class="method-steps"><div><i>01</i><b>Data preparation</b><p>Clean and align market, weather and calendar records.</p></div><div><i>02</i><b>Exploratory analysis</b><p>Study price, arrivals, seasonal and contextual patterns.</p></div><div><i>03</i><b>Feature engineering</b><p>Build historical price, arrival, weather and calendar features.</p></div><div><i>04</i><b>Model development</b><p>Compare a price-dip rule, Logistic Regression and XGBoost.</p></div><div><i>05</i><b>Evaluation</b><p>Use time-based validation and a held-out test period.</p></div><div><i>06</i><b>Dashboard</b><p>Make the findings accessible through interactive visuals.</p></div></div></article>
+      <article class="panel limitations-panel"><span class="section-kicker">READ BEFORE USING</span><h3>Research limitations</h3><ul class="clean-list two-col-list"><li>One small farmers' market; it does not represent Madurai's wholesale flower trade.</li><li>Market observations do not show every farmer's selling price.</li><li>Missing market dates are blank, not zero or forward-filled.</li><li>Weather and calendar associations do not prove causation.</li><li>Some market values are flagged for review and retained unchanged.</li><li>Some calendar entries are unverified or based on a single source.</li><li>Test period has only 20 spike events and no December or January.</li><li>The dashboard reads historical data and is not a live feed.</li></ul></article>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand footer-brand" href="#overview"><span class="brand-mark">✿</span><span><b>MADURAI JASMINE</b><small>AGRICULTURAL MARKET INTELLIGENCE</small></span></a><p>Historical research dashboard · Madurai, Tamil Nadu</p><p class="footer-disclaimer">Experimental analysis only · Not a farmer or trading advisory</p><a href="#overview" class="back-top">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/dashboard.js"></script>
+</body></html>
