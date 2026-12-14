@@ -22,6 +22,8 @@ Open `http://localhost:8000`.
 
 No Python server or backend is required after deployment. Chart.js and the fonts are loaded from public CDNs, so visitors need an internet connection.
 
+https://guganhari.github.io/madurai-jasmine-price-spike-warning/#overview
+
 ## Data included
 
 - `data/master.json` — daily calendar panel, including blank market days and contextual weather/calendar fields.
